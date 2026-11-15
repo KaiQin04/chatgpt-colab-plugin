@@ -12,6 +12,12 @@ export function matchesArtifact(object: R2Object | null, row: ArtifactRow): bool
     : !!object.checksums.sha256 && hex(object.checksums.sha256) === row.sha256);
 }
 
+export function artifactFileReference(row: ArtifactRow) {
+  const filename = row.path.split("/").at(-1)!;
+  const uri = `mcp-file://colab-spike/${row.notebook_id}/${row.id}/${encodeURIComponent(filename)}`;
+  return { uri, filename, mimeType: row.media_type, size: row.size, sha256: row.sha256 };
+}
+
 /** Consume a single stream with backpressure. Never tee or buffer the whole file. */
 export async function verifyMultipart(bucket: R2Bucket, row: ArtifactRow, signal: AbortSignal): Promise<string> {
   return boundedStep("artifactVerify", artifactVerificationMs(row.size), signal, async (stepSignal) => {

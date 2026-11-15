@@ -52,20 +52,71 @@ function request(token: string, headers: Record<string, string> = {}, method = "
   return new Request(destination, { method, headers: { [MACHINE_DOWNLOAD_HEADER]: token, ...headers } });
 }
 
-async function grantViaMcp(f: ReturnType<typeof fixture>, identity: typeof OWNER | null = OWNER) {
+function rpc(f: ReturnType<typeof fixture>, method: string, params: object, identity: typeof OWNER | null = OWNER) {
   const headers = new Headers({ "Content-Type": "application/json" });
   if (identity) {
     headers.set("oai-authenticated-user-id", identity.userId);
     headers.set("oai-authenticated-user-email", identity.email);
   }
-  const response = await mcpPost(new Request(`${SITE_ORIGIN}/mcp`, { method: "POST", headers,
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call",
-      params: { name: "create_artifact_download", arguments: { artifactId: id } } }) }), f.env, noNetwork);
+  return mcpPost(new Request(`${SITE_ORIGIN}/mcp`, { method: "POST", headers,
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }), f.env, noNetwork);
+}
+
+async function grantViaMcp(f: ReturnType<typeof fixture>, identity: typeof OWNER | null = OWNER) {
+  const response = await rpc(f, "tools/call", {
+    name: "create_artifact_download", arguments: { artifactId: id },
+  }, identity);
   return (await response.json() as { result: { isError?: boolean; structuredContent: {
     error?: { code: string }; artifact: { id: string; size: number; sha256: string };
     download: { url: string; headers: Record<string, string>; expiresAt: number; etag: string };
   } } }).result;
 }
+
+test("download_artifact delivers the original bytes through an owner-authorized MCP resource", async () => {
+  const f = await prepared(65543);
+  try {
+    const response = await rpc(f, "tools/call", {
+      name: "download_artifact", arguments: { notebookId, artifactId: id },
+    });
+    const filename = `${id}.bin`;
+    const uri = `mcp-file://colab-spike/${notebookId}/${id}/${filename}`;
+    const mimeType = "application/octet-stream";
+    assert.deepEqual((await response.json() as { result: unknown }).result, {
+      content: [{ type: "resource_link", uri, name: filename, mimeType, size: f.data.length }],
+      structuredContent: { uri, filename, mimeType, size: f.data.length, sha256: f.sha256 },
+    });
+    assert.equal(f.sqlite.prepare("SELECT COUNT(*) AS n FROM artifact_downloads").get()!.n, 0);
+
+    const downloaded = await rpc(f, "resources/read", { uri });
+    assert.equal(downloaded.headers.get("Cache-Control"), "no-store");
+    const { result } = await downloaded.json() as { result: { contents: { uri: string; mimeType: string; blob: string }[] } };
+    assert.deepEqual(result.contents, [{ uri, mimeType, blob: Buffer.from(f.data).toString("base64") }]);
+
+    for (const identity of [null, OTHER]) {
+      const denied = await rpc(f, "resources/read", { uri }, identity);
+      assert.equal((await denied.json() as { error: { code: number } }).error.code, -32602);
+    }
+    f.metadata.checksums.sha256 = new Uint8Array(32).buffer;
+    const replaced = await rpc(f, "resources/read", { uri });
+    assert.equal((await replaced.json() as { error: { data: { code: string } } }).error.data.code,
+      "artifact_storage_readback_mismatch");
+  } finally { f.close(); }
+});
+
+test("download_artifact rejects a different notebook and files pending verification", async () => {
+  const f = await prepared();
+  try {
+    const download = (notebook: string) => rpc(f, "tools/call", {
+      name: "download_artifact", arguments: { notebookId: notebook, artifactId: id },
+    });
+    const wrongNotebook = await download(otherId);
+    assert.equal((await wrongNotebook.json() as { result: { isError: boolean } }).result.isError, true);
+    f.sqlite.prepare("UPDATE notebook_artifacts SET state='pending' WHERE id=?").run(id);
+    const pending = await download(notebookId);
+    assert.equal((await pending.json() as { result: { isError: boolean } }).result.isError, true);
+    assert.equal(f.reads(), 0);
+  } finally { f.close(); }
+});
 
 test("authenticated MCP issues a scoped grant; machine GET and HEAD need no browser identity or Colab", async () => {
   const f = await prepared();

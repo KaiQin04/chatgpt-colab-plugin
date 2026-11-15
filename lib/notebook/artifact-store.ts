@@ -97,6 +97,16 @@ export class ArtifactStore {
     if (!row) throw new SpikeError("artifact_not_found", "artifacts", 404);
     return row;
   }
+  async downloadableArtifact(id: string, now: number, notebookId?: string): Promise<ArtifactRow> {
+    const row = await this.artifact(id);
+    if (notebookId !== undefined && row.notebook_id !== notebookId) {
+      throw new SpikeError("artifact_not_found", "artifacts", 404);
+    }
+    if (row.state !== "ready" || (!row.permanent && (row.expires_at ?? 0) <= now)) {
+      throw new SpikeError("artifact_expired", "download", 410);
+    }
+    return row;
+  }
   async list(notebookId: string, runId?: string, beforeId?: string): Promise<ArtifactRow[]> {
     await this.notebooks.notebook(notebookId);
     return (await this.db.prepare(`SELECT * FROM notebook_artifacts WHERE owner_id=? AND notebook_id=?
@@ -174,8 +184,7 @@ export class ArtifactStore {
     return result;
   }
   async downloadToken(id: string, now: number, purpose: DownloadPurpose = "browser"): Promise<{ token: string; expiresAt: number }> {
-    const row = await this.artifact(id);
-    if (row.state !== "ready" || (!row.permanent && (row.expires_at ?? 0) <= now)) throw new SpikeError("artifact_expired", "download", 410);
+    const row = await this.downloadableArtifact(id, now);
     const token = randomValue();
     const expiresAt = Math.min(now + DOWNLOAD_TTL_MS, row.permanent ? Infinity : row.expires_at!);
     await this.db.prepare("INSERT INTO artifact_downloads(token_hash,artifact_id,owner_id,expires_at) VALUES(?,?,?,?)")
@@ -187,9 +196,7 @@ export class ArtifactStore {
     const grant = await this.db.prepare("SELECT artifact_id FROM artifact_downloads WHERE token_hash=? AND owner_id=? AND artifact_id=? AND expires_at>?")
       .bind(await downloadHash(token, purpose), this.ownerId, id, now).first();
     if (!grant) throw new SpikeError("download_token_expired_or_invalid", "download", 403);
-    const row = await this.artifact(id);
-    if (row.state !== "ready" || (!row.permanent && (row.expires_at ?? 0) <= now)) throw new SpikeError("artifact_expired", "download", 410);
-    return row;
+    return this.downloadableArtifact(id, now);
   }
   async retiring(now: number, limit = 2): Promise<ArtifactRow[]> {
     const rows = (await this.db.prepare(`SELECT * FROM notebook_artifacts WHERE owner_id=? AND permanent=0

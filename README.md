@@ -45,6 +45,8 @@ Local demo with sample data and simulated compute values; no Google account or C
 - Import attachments, export `.ipynb` notebooks, and download generated artifacts.
 - Sign in to Google with OAuth—no manual access-token or refresh-token copying.
 
+In an MCP client that supports file resources, find a saved artifact with `get_artifacts` and pass its `notebookId` and `artifactId` to `download_artifact`. The client can retrieve the original through the plugin connection, even after the Colab runtime closes, while the artifact is retained.
+
 **Bring your own Colab account and compute credits.** This project does not provide extra credits, guarantee GPU availability, or transfer your Colab subscription to OpenAI. Available hardware, usage limits, and charges remain subject to your Colab account and Google's policies.
 
 ```text

@@ -142,6 +142,7 @@ export type ToolArgs = {
   export_ipynb: NotebookRef;
   get_artifacts: NotebookRef & { runId?: string; artifactId?: string; beforeId?: string; path?: string };
   create_artifact_download: { artifactId: string };
+  download_artifact: NotebookRef & { artifactId: string };
   pin_artifact: { artifactId: string; permanent: boolean };
   maintain_notebooks: Record<string, never>;
 };

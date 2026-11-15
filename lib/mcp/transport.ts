@@ -1,8 +1,9 @@
 /** Stateless MCP endpoint (JSON-RPC over Streamable HTTP, JSON responses). */
 import { SITE_ORIGIN } from "../platform/config.ts";
 import type { Fetcher, SpikeEnv } from "../platform/config.ts";
-import { dispatchIdentity, safeError } from "../platform/security.ts";
+import { dispatchIdentity, safeError, SpikeError } from "../platform/security.ts";
 import { PANEL_HTML, PANEL_MIME, PANEL_URI } from "../notebook/panel.ts";
+import { readArtifactResource, streamResourceBlob } from "./artifact-resource.ts";
 import { callTool, TOOLS } from "./registry.ts";
 
 // MCP 2026-07-28 requires cache hints on discovery/list/read results.
@@ -54,8 +55,22 @@ export async function mcpPost(
   }
   if (message.method === "resources/read") {
     if (params.uri !== PANEL_URI) {
-      return Response.json({ jsonrpc: "2.0", id,
-        error: { code: -32602, message: "Resource not found" } }, { headers: responseHeaders });
+      try {
+        const { file, body } = await readArtifactResource(request, env, params.uri);
+        const envelope = JSON.stringify({ jsonrpc: "2.0", id, result: {
+          ...COMPLETE_CACHE, contents: [{ uri: file.uri, mimeType: file.mimeType, blob: "" }],
+        } });
+        return new Response(streamResourceBlob(body, envelope), {
+          headers: { ...responseHeaders, "Content-Type": "application/json" },
+        });
+      } catch (error) {
+        const unavailable = error instanceof SpikeError && (error.httpStatus ?? 500) < 500;
+        return Response.json({ jsonrpc: "2.0", id, error: {
+          code: unavailable ? -32602 : -32603,
+          message: unavailable ? "Resource unavailable" : "Resource read failed",
+          data: safeError(error),
+        } }, { headers: responseHeaders });
+      }
     }
     // Static template only: no owner enrollment, cached status or Google grant.
     return reply({ ...COMPLETE_CACHE, contents: [{ uri: PANEL_URI, mimeType: PANEL_MIME, text: PANEL_HTML,
@@ -73,6 +88,13 @@ export async function mcpPost(
     const { value, isError } = await callTool(params.name, params.arguments, env, identity, {
       fetcher, signal: request.signal,
     });
+    if (params.name === "download_artifact" && !isError) {
+      const { uri, filename: name, mimeType, size } = value;
+      return reply({
+        structuredContent: value,
+        content: [{ type: "resource_link", uri, name, mimeType, size }],
+      });
+    }
     return reply(result(value, isError));
   } catch (error) {
     return reply(result({ error: safeError(error) }, true));

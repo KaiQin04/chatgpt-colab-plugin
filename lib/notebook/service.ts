@@ -14,7 +14,7 @@ import { SetupStore, setupView } from "./setup.ts";
 import type { SetupKind } from "./setup.ts";
 import { ArtifactStore, artifactPath, MACHINE_DOWNLOAD_HEADER } from "./artifact-store.ts";
 import { archiveRun, artifactView, previewArtifact } from "./artifacts.ts";
-import { deleteArtifactObject } from "./artifact-object.ts";
+import { artifactFileReference, deleteArtifactObject, matchesArtifact } from "./artifact-object.ts";
 import { effectiveIdlePolicy, idleSince } from "./policy.ts";
 import { MAX_RETURN_OUTPUT_BYTES, MAX_EXPORT_OUTPUT_BYTES, OUTLINE_CELL_THRESHOLD, OUTLINE_SOURCE_THRESHOLD, SHORT_REQUEST_MS, TERMINAL_RUNS } from "./types.ts";
 import type { NotebookRow, RunResult, RunRow, RuntimeRow } from "./types.ts";
@@ -635,6 +635,19 @@ class NotebookService {
       redirectPolicy: "error", etag: `"${row.sha256}"`, supportsRange: true,
     } };
   }
+  async downloadArtifact(args: Record<string, unknown>) {
+    const store = new ArtifactStore(this.env, this.ownerId);
+    const row = await this.step("artifactRead", () => store.downloadableArtifact(
+      args.artifactId as string, this.now(), args.notebookId as string,
+    ));
+    const bucket = this.env.BUCKET;
+    if (!bucket) throw new SpikeError("artifact_bucket_missing", "download", 503);
+    const object = await this.step("artifactHead", () => bucket.head(row.object_key), 5000);
+    if (!matchesArtifact(object, row)) {
+      throw new SpikeError("artifact_storage_readback_mismatch", "download", 502);
+    }
+    return artifactFileReference(row);
+  }
   async pin(args: Record<string, unknown>): Promise<Record<string, unknown>> {
     const row = await this.step("artifactPin", () => new ArtifactStore(this.env, this.ownerId)
       .pin(args.artifactId as string, args.permanent as boolean, this.now()));
@@ -672,6 +685,7 @@ export async function notebookCall(name: string, args: Record<string, unknown>, 
       case "export_ipynb": return await service.export(args);
       case "get_artifacts": return await service.artifacts(args);
       case "create_artifact_download": return await service.createDownload(args);
+      case "download_artifact": return await service.downloadArtifact(args);
       case "pin_artifact": return await service.pin(args);
       case "maintain_notebooks": return await service.maintenance();
       default: throw new SpikeError("unknown_notebook_tool", "notebook", 400);

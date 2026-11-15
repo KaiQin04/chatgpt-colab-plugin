@@ -40,6 +40,8 @@
 - 自有 Google OAuth：瀏覽器授權，不需手動複製 access token 或 refresh token。
 - 自有 Site、D1 資料庫、R2 成品儲存與私人 Plugin；repo 作者不代管你的帳號或後端。
 
+用戶端支援 MCP 檔案資源時，可用 `get_artifacts` 找到已保存的成品，再將 `notebookId` 和 `artifactId` 傳給 `download_artifact`。成品未到期時，即使 Colab runtime 已關閉，仍可透過外掛連線取得原檔。
+
 ```text
 Your dot / ChatGPT / Codex
         |

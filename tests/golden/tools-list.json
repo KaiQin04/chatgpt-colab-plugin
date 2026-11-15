@@ -25,7 +25,7 @@
     },
     "_meta": {
       "ui": {
-        "resourceUri": "ui://colab-spike/panel-58376b80e000adaa.html"
+        "resourceUri": "ui://colab-spike/panel-5cd318129f4b8ce3.html"
       },
       "openai/ui": {
         "entrypoints": [
@@ -814,6 +814,42 @@
         "visibility": [
           "model",
           "app"
+        ]
+      }
+    }
+  },
+  {
+    "name": "download_artifact",
+    "title": "Retrieve a saved artifact as a file",
+    "description": "Returns a private MCP file reference, filename, MIME type, byte count and SHA-256 for a saved artifact. Use the file reference with this plugin's MCP resource reader to receive the original bytes. Requires a ready artifact and works after the runtime closes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "notebookId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "artifactId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "required": [
+        "notebookId",
+        "artifactId"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "model"
         ]
       }
     }
