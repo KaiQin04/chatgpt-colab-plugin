@@ -1,6 +1,6 @@
 # 第三方授權
 
-Sites starter／build helpers 的 OpenAI MIT 授權保留在 `build/sites-vite-plugin.LICENSE`；shadcn 樣式授權保留在 `vendor/shadcn-tailwind-4.13.0.LICENSE.md`。本專案的 MIT 不會取代第三方原始授權。
+Sites starter／build helpers 的 OpenAI MIT 授權保留在 `build/sites-vite-plugin.LICENSE`；shadcn 樣式授權保留在 `vendor/shadcn-tailwind-4.13.0.LICENSE.md`。本專案的 MITNC-1.0 不會取代第三方原始授權。
 
 以下保留已生成 Notebook UI 及其建置相依的授權。完整相依版本見兩份 package-lock.json；未在此內嵌的 npm 依賴遵循其套件授權。
 

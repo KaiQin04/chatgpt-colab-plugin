@@ -99,4 +99,4 @@ npm run build
 
 ## 授權
 
-[MIT](LICENSE)。第三方元件的原始授權保留在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。ChatGPT、OpenAI、Google、Colab 名稱僅用於描述相容服務，不表示官方背書。
+[MITNC-1.0](LICENSE)。第三方元件的原始授權保留在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。ChatGPT、OpenAI、Google、Colab 名稱僅用於描述相容服務，不表示官方背書。

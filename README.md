@@ -104,4 +104,4 @@ npm run build
 
 ## License
 
-[MIT](LICENSE). Original third-party licenses are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). ChatGPT, OpenAI, Google, and Colab names describe compatible services and do not imply endorsement.
+[MITNC-1.0](LICENSE). Original third-party licenses are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). ChatGPT, OpenAI, Google, and Colab names describe compatible services and do not imply endorsement.

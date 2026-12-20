@@ -42,7 +42,7 @@ const document = (route) => {
   } : {
     '@context': 'https://schema.org', '@type': 'SoftwareSourceCode',
     name: 'ChatGPT Colab Plugin', description, url, inLanguage: route.locale,
-    codeRepository: repository, license: 'https://opensource.org/license/mit',
+    codeRepository: repository, license: `${repository}/blob/main/LICENSE`,
     programmingLanguage: 'TypeScript', version: '0.3.0',
   };
   return `<!doctype html>

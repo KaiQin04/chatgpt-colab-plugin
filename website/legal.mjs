@@ -1,7 +1,7 @@
 /** Approved notices for the maintainer's personal deployment. */
 import { escapeHtml, repository } from './content.mjs';
 
-export const legalUpdated = '2026-10-23';
+export const legalUpdated = '2026-12-20';
 
 const content = {
   en: {
@@ -10,7 +10,7 @@ const content = {
       intro: 'Data practices for the maintainer’s personal, owner-only deployment.',
       sections: [
         ['scope', 'Scope and operator', [
-          "This policy describes the maintainer's personal, owner-only deployment of ChatGPT Colab Plugin, whose Google OAuth application name is `colab-compute-mcp`. KaiQin04 operates that deployment for their own use. It is not a public hosted notebook service. Other people who deploy the open-source template operate separate installations and must provide information about their own data practices.",
+          "This policy describes the maintainer's personal, owner-only deployment of ChatGPT Colab Plugin, whose Google OAuth application name is `colab-compute-mcp`. KaiQin04 operates that deployment for their own use. It is not a public hosted notebook service. Other people who deploy the template operate separate installations and must provide information about their own data practices.",
         ]],
         ['permissions', 'Google data and permissions', [
           'The application requests `openid`, `https://www.googleapis.com/auth/userinfo.email`, and `https://www.googleapis.com/auth/colaboratory`. It uses Google identity information to bind the authorization to the owner and uses the Colab permission to inspect compute availability, manage authorized runtimes, execute requested notebook code, and transfer requested inputs and results.',
@@ -30,13 +30,13 @@ const content = {
         ]],
         ['contact', 'Security and contact', [
           'The application uses HTTPS for supported network connections and encrypts stored refresh tokens. It intentionally avoids returning credential values in normal tool responses. No system can guarantee uninterrupted availability or protection against every incident.',
-          "The operator and sole user of this deployment are the same person. General questions about the open-source project can be raised through the repository's issue tracker. Do not include personal data, credentials, notebook contents, or private deployment details in public issues. Users of other installations should contact their own operator.",
+          "The operator and sole user of this deployment are the same person. General questions about the project can be raised through the repository's issue tracker. Do not include personal data, credentials, notebook contents, or private deployment details in public issues. Users of other installations should contact their own operator.",
         ]],
       ],
     },
     terms: {
       title: 'Terms of use',
-      intro: 'Use of the maintainer’s personal deployment and the open-source template.',
+      intro: 'Use of the maintainer’s personal deployment and the template.',
       sections: [
         ['personal', 'Personal deployment', [
           "The maintainer's `colab-compute-mcp` OAuth application supports a personal, owner-only deployment of ChatGPT Colab Plugin. Publishing its OAuth status does not offer public access to that deployment or provide shared Google accounts, Colab compute credits, or a hosted service for other users.",
@@ -46,7 +46,7 @@ const content = {
           'The owner is responsible for having permission to process submitted data and for checking generated code and results. Long-running work and unsaved runtime files may be lost if a runtime terminates or authorization fails. Saving or downloading an artifact does not by itself validate its correctness.',
         ]],
         ['providers', 'Software and providers', [
-          "The open-source software is provided under the repository's MIT License, including its warranty and liability provisions. These notices do not change that license. Google Colab, OpenAI services, and other connected services remain subject to their own applicable terms. The project is not affiliated with or endorsed by Google or OpenAI.",
+          "The software is provided under the MITNC-1.0 license in this repository, including its warranty and liability provisions. These notices do not change that license. Google Colab, OpenAI services, and other connected services remain subject to their own applicable terms. The project is not affiliated with or endorsed by Google or OpenAI.",
           "The privacy policy explains the application's data handling. Other deployments of this template are independently operated and may have different settings, policies, or software versions.",
         ]],
       ],
@@ -58,7 +58,7 @@ const content = {
       intro: '維護者個人、僅擁有者部署的資料處理方式。',
       sections: [
         ['scope', '適用範圍與營運者', [
-          '本政策說明 ChatGPT Colab Plugin 維護者的個人、僅擁有者部署；其 Google OAuth 應用程式名稱為 `colab-compute-mcp`。KaiQin04 營運此部署供自己使用，並非公開提供的託管 Notebook 服務。其他自行部署開源範本的人營運各自獨立的服務，應另行說明其資料處理方式。',
+          '本政策說明 ChatGPT Colab Plugin 維護者的個人、僅擁有者部署；其 Google OAuth 應用程式名稱為 `colab-compute-mcp`。KaiQin04 營運此部署供自己使用，並非公開提供的託管 Notebook 服務。其他自行部署範本的人營運各自獨立的服務，應另行說明其資料處理方式。',
         ]],
         ['permissions', 'Google 資料與權限', [
           '應用程式要求 `openid`、`https://www.googleapis.com/auth/userinfo.email` 及 `https://www.googleapis.com/auth/colaboratory`。Google 身分資訊用於將授權綁定至擁有者；Colab 權限用於查詢可用運算資源、管理已授權的 runtime、執行所要求的 Notebook 程式，以及傳送所要求的輸入與結果。',
@@ -78,13 +78,13 @@ const content = {
         ]],
         ['contact', '安全與聯絡', [
           '應用程式在支援的網路連線中使用 HTTPS，並加密儲存的 refresh token。一般工具回應刻意避免傳回憑證值。任何系統都無法保證服務永不中斷或防範所有事件。',
-          '此部署的營運者與唯一使用者是同一人。關於開源專案的一般問題可透過 repository 的 issue tracker 提出。請勿在公開 issue 中放入個人資料、憑證、Notebook 內容或私人部署細節。其他部署的使用者應聯絡各自的營運者。',
+          '此部署的營運者與唯一使用者是同一人。關於專案的一般問題可透過 repository 的 issue tracker 提出。請勿在公開 issue 中放入個人資料、憑證、Notebook 內容或私人部署細節。其他部署的使用者應聯絡各自的營運者。',
         ]],
       ],
     },
     terms: {
       title: '使用條款',
-      intro: '維護者個人部署與開源範本的使用說明。',
+      intro: '維護者個人部署與範本的使用說明。',
       sections: [
         ['personal', '個人部署', [
           '維護者的 `colab-compute-mcp` OAuth 應用程式支援 ChatGPT Colab Plugin 的個人、僅擁有者部署。發布 OAuth 狀態不代表開放該部署供公眾存取，也不提供共用 Google 帳號、Colab 運算額度或供其他使用者使用的託管服務。',
@@ -94,7 +94,7 @@ const content = {
           '擁有者須確保有權處理提交的資料，並檢查產生的程式與結果。Runtime 終止或授權失敗可能造成長時間工作及尚未保存的 runtime 檔案遺失。保存或下載產物本身不代表已驗證其正確性。',
         ]],
         ['providers', '軟體與供應商', [
-          '開源軟體依 repository 的 MIT License 提供，包括其中的擔保與責任條款。本說明不變更該授權。Google Colab、OpenAI 服務與其他連接服務仍受各自適用的條款規範。本專案與 Google 或 OpenAI 無隸屬關係，亦未獲其背書。',
+          '本專案的軟體依 MITNC-1.0 授權提供，包括其中的擔保與責任條款。本說明不變更該授權。Google Colab、OpenAI 服務與其他連接服務仍受各自適用的條款規範。本專案與 Google 或 OpenAI 無隸屬關係，亦未獲其背書。',
           '隱私權政策說明本應用程式的資料處理方式。此範本的其他部署由各自營運者獨立管理，可能採用不同設定、政策或軟體版本。',
         ]],
       ],
@@ -111,6 +111,6 @@ export function legal(locale, kind, localHome) {
     intro: page.intro,
     toc: page.sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join(''),
     body: page.sections.map(([id, title, paragraphs]) => `<section id="${id}"><h2 class="cp-type-heading">${title}</h2>${paragraphs.map((text) => `<p>${format(text)}</p>`).join('')}</section>`).join('\n')
-      + `<p><a href="${localHome}${kind === 'privacy' ? 'terms' : 'privacy'}/">${kind === 'privacy' ? (zh ? '使用條款' : 'Terms of use') : (zh ? '隱私權政策' : 'Privacy policy')}</a> · <a href="${repository}/blob/main/LICENSE">MIT License</a> · <a href="${repository}/issues">${zh ? '專案一般問題' : 'General project questions'}</a></p>`,
+      + `<p><a href="${localHome}${kind === 'privacy' ? 'terms' : 'privacy'}/">${kind === 'privacy' ? (zh ? '使用條款' : 'Terms of use') : (zh ? '隱私權政策' : 'Privacy policy')}</a> · <a href="${repository}/blob/main/LICENSE">MITNC-1.0</a> · <a href="${repository}/issues">${zh ? '專案一般問題' : 'General project questions'}</a></p>`,
   };
 }

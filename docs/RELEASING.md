@@ -9,7 +9,7 @@
 5. **檢查秘密與私人識別**：先 `git add` 已審查的發布內容，確認沒有未 stage 的修改或未追蹤檔，再執行 `npm run audit:public`。檢查直接讀取 index 中的 blobs，成功時記錄 Git tree ID；生成 UI 與其他 ignored build 產物不得加入 index。修改後必須重新 stage 並重跑。最後人工檢查完整 staged diff 與部署封裝，確認沒有個人路徑、真實 Site URL／ID、token／key、私人帳號與使用者資料；合成 fixtures 必須清楚標示。掃描器不能取代人工差異審查。
 6. **發布**：使用 conventional commit，推送公開 repo，讀回 GitHub visibility 與 remote SHA，再標記版本並建立正式 GitHub Release、設為 Latest。私人 repo 與私人 Site 維持原有存取範圍。公開 repo 推送不觸發私人 Site 部署。
 
-不設定每次 private commit 自動發布；原始碼開源授權與 Google／OpenAI 平台使用授權是不同事項。
+不設定每次 private commit 自動發布；原始碼授權與 Google／OpenAI 平台使用授權是不同事項。
 
 ## 使用者升級
 

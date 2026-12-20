@@ -1,7 +1,7 @@
 /** Public, bilingual editorial content. No runtime calls or deployment secrets. */
 export const repository = 'https://github.com/KaiQin04/chatgpt-colab-plugin';
 export const dotReference = 'https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs';
-export const updated = '2026-11-10';
+export const updated = '2026-12-20';
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const docs = (file, label) => `<a href="${repository}/blob/main/docs/${file}">${label}</a>`;
 const quote = (value) => `<figure class="cp-quote prompt"><blockquote>${escapeHtml(value)}</blockquote></figure>`;
@@ -12,8 +12,8 @@ export const prompts = {
 };
 
 export const labels = {
-  en: { home: 'Overview', guide: 'Start with dot', language: '繁體中文', skip: 'Skip to content', footer: 'An independent, experimental integration. Not affiliated with Google or OpenAI. MIT licensed.', source: 'Source on GitHub', title: 'ChatGPT Colab Plugin — Run Python notebooks with your dot', description: 'Ask your dot or ChatGPT to run Python notebooks on your own Google Colab runtime through MCP. Explore the editor and follow the private setup tutorial.', guideTitle: 'How to use dot with Google Colab — setup and first notebook', guideDescription: 'Connect your own private Colab plugin to dot: deploy a backend, configure Google OAuth, run a synthetic data analysis, download results, and release compute.' },
-  'zh-TW': { home: '專案介紹', guide: '跟著 dot 開始', language: 'English', skip: '跳至主要內容', footer: '獨立開發的實驗性整合，非 Google 或 OpenAI 官方產品。採 MIT 授權。', source: 'GitHub 原始碼', title: 'ChatGPT Colab Plugin — 請 dot 調用你的 Google Colab', description: '請 dot 或 ChatGPT 透過 MCP 調用你自己的 Google Colab，編寫與執行 Python Notebook。查看介面、雙語介紹及完整私人部署教學。', guideTitle: '如何請 dot 調用 Google Colab：從設定到第一份 Notebook', guideDescription: '從私人部署、Google OAuth 到連接 dot，逐步執行合成資料分析、下載圖表與 Notebook，最後確認釋放 Colab 運算資源。' },
+  en: { home: 'Overview', guide: 'Start with dot', language: '繁體中文', skip: 'Skip to content', footer: 'An independent, experimental integration. Not affiliated with Google or OpenAI. Licensed under MITNC-1.0.', source: 'Source on GitHub', title: 'ChatGPT Colab Plugin — Run Python notebooks with your dot', description: 'Ask your dot or ChatGPT to run Python notebooks on your own Google Colab runtime through MCP. Explore the editor and follow the private setup tutorial.', guideTitle: 'How to use dot with Google Colab — setup and first notebook', guideDescription: 'Connect your own private Colab plugin to dot: deploy a backend, configure Google OAuth, run a synthetic data analysis, download results, and release compute.' },
+  'zh-TW': { home: '專案介紹', guide: '跟著 dot 開始', language: 'English', skip: '跳至主要內容', footer: '獨立開發的實驗性整合，非 Google 或 OpenAI 官方產品。採 MITNC-1.0 授權。', source: 'GitHub 原始碼', title: 'ChatGPT Colab Plugin — 請 dot 調用你的 Google Colab', description: '請 dot 或 ChatGPT 透過 MCP 調用你自己的 Google Colab，編寫與執行 Python Notebook。查看介面、雙語介紹及完整私人部署教學。', guideTitle: '如何請 dot 調用 Google Colab：從設定到第一份 Notebook', guideDescription: '從私人部署、Google OAuth 到連接 dot，逐步執行合成資料分析、下載圖表與 Notebook，最後確認釋放 Colab 運算資源。' },
 };
 
 export function home(locale, base) {
