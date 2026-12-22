@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 — 2026-12-22
+
+- Retrieve retained artifacts through authenticated MCP file resources, even after the runtime closes. See the [bilingual release notes](docs/releases/v0.3.6.md).
+- Report the package version during MCP initialization and update the English and Traditional Chinese setup guides. No new migration since v0.3.5.
+- 支援透過 MCP 取回尚未到期的已保存成品，修正初始化版本回報，同步更新中英文安裝與下載教學。從 v0.3.5 升級無須新增資料庫遷移。
+
 ## 0.3.5 — 2026-11-10
 
 - If an allocation POST returns HTTP 503 before a runtime endpoint is captured, the notebook attempt is closed. To start again, use a new idempotencyKey. Reusing the same key returns the original result. The failed request is counted separately from running or unresolved runtimes. Its diagnostic record is retained, and closing the attempt does not confirm that Google released a runtime.

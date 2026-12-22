@@ -1,4 +1,5 @@
 /** Stateless MCP endpoint (JSON-RPC over Streamable HTTP, JSON responses). */
+import packageInfo from "../../package.json" with { type: "json" };
 import { SITE_ORIGIN } from "../platform/config.ts";
 import type { Fetcher, SpikeEnv } from "../platform/config.ts";
 import { dispatchIdentity, safeError, SpikeError } from "../platform/security.ts";
@@ -45,7 +46,7 @@ export async function mcpPost(
     return reply({ ...COMPLETE_CACHE, supportedVersions: ["2026-07-28"], capabilities: { tools: {}, resources: {} } });
   }
   if (message.method === "initialize") {
-    return reply({ protocolVersion: "2025-11-25", serverInfo: { name: "chatgpt-colab-plugin", version: "0.1.0" },
+    return reply({ protocolVersion: "2025-11-25", serverInfo: { name: "chatgpt-colab-plugin", version: packageInfo.version },
       capabilities: { tools: {}, resources: {} } });
   }
   if (message.method.startsWith("notifications/")) return new Response(null, { status: 202 });

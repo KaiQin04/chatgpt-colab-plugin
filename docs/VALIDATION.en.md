@@ -2,6 +2,10 @@
 
 [English](VALIDATION.en.md) | [繁體中文](VALIDATION.md)
 
+## v0.3.6 — 2026-12-22
+
+All 13 setup and 177 application tests passed with zero skips, including the Python checks, private file retrieval and MCP version reporting. Type checking, UI bundle verification, the production build and all 8 bilingual website pages passed locally. Tests used fixtures. Live OAuth, hosted client downloads and Colab runtime allocation were not exercised.
+
 ## v0.2.0 — October 17, 2026
 
 - English and Traditional Chinese interface, browser-language defaults, a language selector, and browser-local preferences.

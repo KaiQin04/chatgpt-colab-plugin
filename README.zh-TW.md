@@ -4,6 +4,8 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
+[v0.3.6 版本說明](docs/releases/v0.3.6.md) · 關閉 runtime 後，仍可取回已保存的成品。
+
 **[專案網站](https://kaiqin04.github.io/chatgpt-colab-plugin/zh-TW/) · [dot 完整教學](https://kaiqin04.github.io/chatgpt-colab-plugin/zh-TW/guides/dot-colab/)**
 
 直接在 ChatGPT 對話中編寫、修改與執行 Python Notebook；程式在你自己的 Google Colab runtime 執行，使用自己帳號可用的運算資源與額度。你可以手動編輯並按 Shift＋Enter，也可以請 ChatGPT 操作 Notebook。每位使用者部署自己的私人後端、設定自己的 Google OAuth，不共用作者的 Site、憑證或額度。
@@ -41,6 +43,8 @@
 - 自有 Site、D1 資料庫、R2 成品儲存與私人 Plugin；repo 作者不代管你的帳號或後端。
 
 用戶端支援 MCP 檔案資源時，可用 `get_artifacts` 找到已保存的成品，再將 `notebookId` 和 `artifactId` 傳給 `download_artifact`。成品未到期時，即使 Colab runtime 已關閉，仍可透過外掛連線取得原檔。
+
+> 請找出這份 Notebook 已保存的 `revenue.png` 並下載原檔。如果檔案已過期就告訴我，請保持 runtime 關閉，也不用重跑 cell。
 
 ```text
 Your dot / ChatGPT / Codex

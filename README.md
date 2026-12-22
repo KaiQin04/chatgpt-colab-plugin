@@ -6,6 +6,8 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
+[v0.3.6 release notes](docs/releases/v0.3.6.md) · Retrieve a saved result after closing the runtime.
+
 **[Website](https://kaiqin04.github.io/chatgpt-colab-plugin/) · [Complete dot tutorial](https://kaiqin04.github.io/chatgpt-colab-plugin/guides/dot-colab/)**
 
 Write, edit, and run Python notebooks from your ChatGPT conversation. Execution happens on **your Google Colab runtime**, using the resources and compute credits available to **your own Colab account**. Edit cells yourself, press **Shift + Enter**, or ask ChatGPT to work with the notebook.
@@ -46,6 +48,8 @@ Local demo with sample data and simulated compute values; no Google account or C
 - Sign in to Google with OAuth—no manual access-token or refresh-token copying.
 
 In an MCP client that supports file resources, find a saved artifact with `get_artifacts` and pass its `notebookId` and `artifactId` to `download_artifact`. The client can retrieve the original through the plugin connection, even after the Colab runtime closes, while the artifact is retained.
+
+> Find the saved `revenue.png` in this notebook and download the original. If it has expired, tell me. Keep the runtime closed and skip cell execution.
 
 **Bring your own Colab account and compute credits.** This project does not provide extra credits, guarantee GPU availability, or transfer your Colab subscription to OpenAI. Available hardware, usage limits, and charges remain subject to your Colab account and Google's policies.
 

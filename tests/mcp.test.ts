@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { SITE_ORIGIN } from "../lib/platform/config.ts";
 import { mcpPost } from "../lib/mcp/transport.ts";
 import { TOOLS } from "../lib/mcp/registry.ts";
@@ -32,6 +33,16 @@ function rpc(method: string, params: unknown = {}, owner: typeof OWNER | null = 
     } : {}),
   }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
 }
+
+test("initialize reports the published package version", async () => {
+  const f = fixture();
+  try {
+    const expected = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    const response = await mcpPost(rpc("initialize", {}, null), f.env, noNetwork);
+    const body = await response.json() as { result: { serverInfo: unknown } };
+    assert.deepEqual(body.result.serverInfo, { name: expected.name, version: expected.version });
+  } finally { f.close(); }
+});
 
 test("MCP 2026-07-28 discovery and resource responses include required cache hints", async () => {
   const f = fixture();
